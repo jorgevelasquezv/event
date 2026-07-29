@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: events
+
+  datasource:
+    url: jdbc:h2:mem:gestioneventosdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    naming:
+      physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+jwt:
+  secret: "3St0#sUn4Cl4V3muYS3cret4YN0_Pu3d3S3rVuln3rad4%&/()3St0#sUn4Cl4V3muYS3cret4YN0_Pu3d3S3rVuln3rad4%&/()3St0#sUn4Cl4V3muYS3cret4YN0_Pu3d3S3rVuln3rad4%&/()"
+  expiration: 600000
