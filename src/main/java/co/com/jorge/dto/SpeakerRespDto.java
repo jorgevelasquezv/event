@@ -7,7 +7,7 @@ import lombok.Getter;
 @Getter
 @Builder(toBuilder = true)
 @AllArgsConstructor
-public class SpeakerDto {
+public class SpeakerRespDto {
     private Long id;
     private String name;
     private String email;

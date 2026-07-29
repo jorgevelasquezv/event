@@ -17,5 +17,5 @@ public class EventRespDto {
     private LocalDate date;
     private String location;
     private Category category;
-    private List<SpeakerDto> speakersDto;
+    private List<SpeakerRespDto> speakersDto;
 }
