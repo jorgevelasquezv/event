@@ -2,7 +2,6 @@ package co.com.jorge.controller;
 
 import co.com.jorge.dto.EventReqDto;
 import co.com.jorge.dto.EventRespDto;
-import co.com.jorge.dto.mapper.EventMapper;
 import co.com.jorge.service.IEventService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,38 +24,32 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EventController {
     private final IEventService eventService;
-    private final EventMapper eventMapper;
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<List<EventRespDto>> getAllEvents() {
-        return ResponseEntity.ok(eventMapper.toEventRespDtoList(eventService.getAllEvents()));
+        return ResponseEntity.ok(eventService.getAllEvents());
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<EventRespDto> getEventById(@PathVariable("id") Long id) {
-        EventRespDto event = eventMapper.toEventRespDto(eventService.getEventById(id));
-        return ResponseEntity.ok(event);
+        return ResponseEntity.ok(eventService.getEventById(id));
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<EventRespDto> createEvent(@Valid @RequestBody EventReqDto request) {
-        EventRespDto createdEvent = eventMapper.toEventRespDto(
-                eventService.createEvent(eventMapper.toEvent(request)));
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(createdEvent);
+                .body(eventService.createEvent(request));
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<EventRespDto> updateEvent(@Valid @RequestBody EventReqDto request,
                                                     @PathVariable("id") Long id) {
-        EventRespDto updatedEvent = eventMapper.toEventRespDto(
-                eventService.updateEvent(id, eventMapper.toEvent(request)));
-        return ResponseEntity.ok(updatedEvent);
+        return ResponseEntity.ok(eventService.updateEvent(id, request));
     }
 
     @DeleteMapping("/{id}")

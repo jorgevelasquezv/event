@@ -8,6 +8,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @Getter
 @Builder(toBuilder = true)
@@ -21,4 +22,7 @@ public class EventReqDto {
     @NotBlank(message = "Location is mandatory")
     @Size(min = 3, max = 100, message = "Location must be between 3 and 100 characters")
     private String location;
+    @NotNull(message = "Category ID is mandatory")
+    private Long categoryId;
+    private Set<Long> speakersIds;
 }

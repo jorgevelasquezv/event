@@ -1,12 +1,11 @@
 package co.com.jorge.dto;
 
-import co.com.jorge.domain.Category;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 
 import java.time.LocalDate;
-import java.util.List;
+import java.util.Set;
 
 @Getter
 @Builder(toBuilder = true)
@@ -16,6 +15,7 @@ public class EventRespDto {
     private String name;
     private LocalDate date;
     private String location;
-    private Category category;
-    private List<SpeakerRespDto> speakersDto;
+    private Long categoryId;
+    private String categoryName;
+    private Set<SpeakerRespDto> speakersDto;
 }

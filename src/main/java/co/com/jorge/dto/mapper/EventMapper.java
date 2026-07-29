@@ -14,6 +14,9 @@ import java.util.List;
 public interface EventMapper {
     List<EventRespDto> toEventRespDtoList(List<Event> events);
     EventReqDto toEventReqDto(Event event);
+    @Mapping(target = "categoryId", source = "category.id")
+    @Mapping(target = "categoryName", source = "category.name")
+    @Mapping(target = "speakersDto", source = "speakers")
     EventRespDto toEventRespDto(Event event);
 
     @Mapping(target = "category", ignore = true)
