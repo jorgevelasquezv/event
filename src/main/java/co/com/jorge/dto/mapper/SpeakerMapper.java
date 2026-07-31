@@ -22,4 +22,6 @@ public interface SpeakerMapper {
     void updateSpeakerFromDto(SpeakerReqDto speakerReqDto, @MappingTarget Speaker speaker);
 
     Speaker toEntity(SpeakerReqDto speakerReqDto);
+
+    Speaker toEntityFromRespDto(SpeakerRespDto speakerRespDto);
 }

@@ -59,4 +59,8 @@ public class Event {
         this.speakers.remove(speaker);
         speaker.getEvents().remove(this);
     }
+
+    public void updateCategory(Category category) {
+        this.category = category;
+    }
 }
