@@ -54,6 +54,7 @@ public class EventServiceImpl implements IEventService{
                     .map(speakerMapper::toEntityFromRespDto)
                     .forEach(event::addSpeaker);
         }
+
         Event savedEvent = eventRepository.save(event.toBuilder()
                 .category(category)
                 .build());

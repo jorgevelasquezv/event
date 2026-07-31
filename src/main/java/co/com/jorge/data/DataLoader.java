@@ -1,9 +1,12 @@
 package co.com.jorge.data;
 
 import co.com.jorge.domain.Category;
+import co.com.jorge.domain.Event;
 import co.com.jorge.domain.Role;
+import co.com.jorge.domain.Speaker;
 import co.com.jorge.domain.User;
 import co.com.jorge.repository.CategoryRepository;
+import co.com.jorge.repository.EventRepository;
 import co.com.jorge.repository.RoleRepository;
 import co.com.jorge.repository.SpeakerRepository;
 import co.com.jorge.repository.UserRepository;
@@ -14,6 +17,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 
@@ -25,6 +31,7 @@ public class DataLoader implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
     private final CategoryRepository categoryRepository;
     private final SpeakerRepository speakerRepository;
+    private final EventRepository eventRepository;
 
     @Override
     @NullMarked
@@ -66,53 +73,98 @@ public class DataLoader implements CommandLineRunner {
         }
 
         // Create and save categories
-
+        Category conference = null;
         if (categoryRepository.findByName("Conference").isEmpty()) {
-            var defaultCategory = Category.builder()
+            conference = Category.builder()
                     .name("Conference")
                     .description("Conferences are large gatherings of people who come together to discuss and learn about a specific topic or industry. They often feature keynote speakers, panel discussions, and networking opportunities.")
                     .build();
-            categoryRepository.save(defaultCategory);
-            System.out.println("Default category created with name: " + defaultCategory.getName());
+            categoryRepository.save(conference);
+            System.out.println("Default category created with name: " + conference.getName());
         }
 
+        Category workshop = null;
         if (categoryRepository.findByName("Workshop").isEmpty()) {
-            var defaultCategory = Category.builder()
+            workshop = Category.builder()
                     .name("Workshop")
                     .description("Workshops are interactive sessions where participants can learn and practice new skills. They are typically led by experts in the field and provide hands-on experience.")
                     .build();
-            categoryRepository.save(defaultCategory);
-            System.out.println("Default category created with name: " + defaultCategory.getName());
+            categoryRepository.save(workshop);
+            System.out.println("Default category created with name: " + workshop.getName());
         }
 
+        Category webinar = null;
         if (categoryRepository.findByName("Webinar").isEmpty()) {
-            var defaultCategory = Category.builder()
+            webinar = Category.builder()
                     .name("Webinar")
                     .description("Webinars are online seminars that allow participants to join remotely. They are often used for educational purposes, product demonstrations, and industry updates.")
                     .build();
-            categoryRepository.save(defaultCategory);
-            System.out.println("Default category created with name: " + defaultCategory.getName());
+            categoryRepository.save(webinar);
+            System.out.println("Default category created with name: " + webinar.getName());
         }
 
         // Create and save a default speaker
+        Speaker john = null;
         if (speakerRepository.findByEmail("johndoe@example.com").isEmpty()) {
-            var defaultSpeaker = co.com.jorge.domain.Speaker.builder()
+            john = Speaker.builder()
                     .name("John Doe")
                     .email("johndoe@example.com")
                     .bio("John Doe is a seasoned speaker with expertise in technology and innovation. He has spoken at numerous conferences and workshops, sharing his insights on the latest trends in the industry.")
                     .build();
-            speakerRepository.save(defaultSpeaker);
-            System.out.println("Default speaker created with name: " + defaultSpeaker.getName());
+            speakerRepository.save(john);
+            System.out.println("Default speaker created with name: " + john.getName());
         }
 
+        Speaker jane = null;
         if (speakerRepository.findByEmail("janedoe@example.com").isEmpty()) {
-            var anotherSpeaker = co.com.jorge.domain.Speaker.builder()
+            jane = Speaker.builder()
                     .name("Jane Doe")
                     .email("janedoe@example.com")
                     .bio("Jane Doe is an experienced speaker with a focus on leadership and personal development. She has delivered talks at various events, inspiring audiences with her insights and practical advice.")
                     .build();
-            speakerRepository.save(anotherSpeaker);
-            System.out.println("Another speaker created with name: " + anotherSpeaker.getName());
+            speakerRepository.save(jane);
+            System.out.println("Another speaker created with name: " + jane.getName());
+        }
+
+        // --- NUEVA LÓGICA PARA CREAR Y GUARDAR EVENTOS ---
+        if (eventRepository.count() == 0) { // Solo cargar eventos si la tabla está vacía
+            List<Event> events = new ArrayList<>();
+            LocalDate baseDate = LocalDate.now();
+
+            for (int i = 1; i <= 60; i++) { // Cambia 60 al número deseado de eventos
+                Event event = Event.builder()
+                        .name("Evento " + (i < 10 ? "0" + i : i) + ": Conferencia de Tecnología " + (i % 5 + 1))
+                        .date(baseDate.plusDays(i)) // Fechas futuras
+                        .location("Sala " + (i % 10 + 1)) // 10 localizaciones diferentes
+                        .build();
+
+                // Asignar una categoría
+                if (i % 3 == 0) {
+                    event.updateCategory(conference);
+                } else if (i % 3 == 1) {
+                    event.updateCategory(workshop);
+                } else {
+                    event.updateCategory(webinar);
+                }
+
+                // Asignar al menos un orador
+                if (i % 2 == 0) {
+                    event.addSpeaker(john); // Usamos el método addSpeaker para manejar la relación
+                } else {
+                    event.addSpeaker(jane);
+                }
+                // Si quieres que algunos tengan ambos oradores:
+                if (i % 5 == 0) {
+                    event.addSpeaker(john);
+                    event.addSpeaker(jane);
+                }
+
+
+                events.add(event);
+            }
+
+            eventRepository.saveAll(events);
+            System.out.println("Cargados " + events.size() + " eventos de prueba en la base de datos.");
         }
     }
 }

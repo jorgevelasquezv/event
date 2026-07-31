@@ -51,6 +51,9 @@ public class Event {
     private Set<User> attendees = new HashSet<>();
 
     public void addSpeaker(Speaker speaker) {
+        if(this.speakers == null) {
+            this.speakers = new HashSet<>();
+        }
         this.speakers.add(speaker);
         speaker.getEvents().add(this);
     }
