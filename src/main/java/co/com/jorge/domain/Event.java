@@ -55,6 +55,9 @@ public class Event {
             this.speakers = new HashSet<>();
         }
         this.speakers.add(speaker);
+        if (speaker.getEvents() == null) {
+            speaker.setEvents(new HashSet<>());
+        }
         speaker.getEvents().add(this);
     }
 
