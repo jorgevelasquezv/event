@@ -2,7 +2,6 @@ package co.com.jorge.service;
 
 import co.com.jorge.domain.Category;
 import co.com.jorge.domain.Event;
-import co.com.jorge.domain.Speaker;
 import co.com.jorge.dto.EventReqDto;
 import co.com.jorge.dto.EventRespDto;
 import co.com.jorge.dto.mapper.EventMapper;
@@ -14,12 +13,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class EventServiceImpl implements IEventService{
+public class EventServiceImpl implements IEventService {
     public static final String EVENT_NOT_FOUND_WITH_ID = "Event not found with id: ";
     private final EventRepository eventRepository;
     private final ICategoryService categoryService;
@@ -48,7 +45,7 @@ public class EventServiceImpl implements IEventService{
         Event event = eventMapper.toEvent(eventReqDto);
         Category category = categoryService.findById(eventReqDto.getCategoryId());
 
-        if(eventReqDto.getSpeakersIds() != null && !eventReqDto.getSpeakersIds().isEmpty()) {
+        if (eventReqDto.getSpeakersIds() != null && !eventReqDto.getSpeakersIds().isEmpty()) {
             eventReqDto.getSpeakersIds().stream()
                     .map(speakerService::findById)
                     .map(speakerMapper::toEntityFromRespDto)
@@ -67,12 +64,12 @@ public class EventServiceImpl implements IEventService{
         return eventRepository.findById(id)
                 .map(existingEvent -> {
                     eventMapper.updateEventFromDto(eventReqDto, existingEvent);
-                    if(existingEvent.getCategory().getId() != null
+                    if (existingEvent.getCategory().getId() != null
                             && !existingEvent.getCategory().getId().equals(eventReqDto.getCategoryId())) {
                         Category category = categoryService.findById(eventReqDto.getCategoryId());
                         existingEvent.updateCategory(category);
                     }
-                    if(eventReqDto.getSpeakersIds() != null && !eventReqDto.getSpeakersIds().isEmpty()) {
+                    if (eventReqDto.getSpeakersIds() != null && !eventReqDto.getSpeakersIds().isEmpty()) {
                         eventReqDto.getSpeakersIds().stream()
                                 .map(speakerService::findById)
                                 .map(speakerMapper::toEntityFromRespDto)
@@ -87,11 +84,11 @@ public class EventServiceImpl implements IEventService{
     @Override
     @Transactional
     public void deleteEventById(Long id) {
-      eventRepository.findById(id)
-              .map(event -> {
-                  eventRepository.delete(event);
-                  return event;
-              })
-              .orElseThrow(() -> new ResourceNotFountException(EVENT_NOT_FOUND_WITH_ID + id));
+        eventRepository.findById(id)
+                .map(event -> {
+                    eventRepository.delete(event);
+                    return event;
+                })
+                .orElseThrow(() -> new ResourceNotFountException(EVENT_NOT_FOUND_WITH_ID + id));
     }
 }
